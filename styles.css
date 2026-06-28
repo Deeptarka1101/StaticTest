@@ -1,0 +1,68 @@
+no-js .canvas {
+    display: none;
+}
+
+body{
+    margin: 16px;
+    border: 2px solid #bebfff;
+    padding: 4px;
+    background-color: #bebfff;
+}
+
+.header{
+    margin: 16px;
+    border: 2px hidden #bebfff;
+    padding: 4px;
+    background-color: #bebfff;
+}
+
+.Err{
+    margin: 2px;
+    border: 0px solid #ff0000;
+    padding: 2px;
+    color: #ff0000;
+}
+
+.error{
+    margin: 2px;
+    border: 0px solid #ff0000;
+    padding: 2px;
+    color: #ff0000;
+}
+.canvas{
+    margin: 16px;
+    border: 2px hidden #bebfff;
+    padding: 2px;
+    color: #00ff0050;
+}
+.canvas p{
+    margin: 2px;
+    border: 2px hidden #bebfff;
+    padding: 2px;
+    color: #000000;
+}
+
+.crash{
+    width: auto;
+    height: auto;
+    background-color: #00ff00;
+    color: white;
+    border: 2px solid #ff0000;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 16px;         
+    transition: background-color 0.3s;
+    align-items: center;
+}
+
+.crash:hover {
+    background-color: #ff0000;
+}
+
+.footer{
+    margin: 16px;
+    border: 2px hidden #bebfff;
+    padding: 2px;
+    background-color: #bebfff;
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crash Test</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let running = false;
+      const container = document.getElementById('container');
+      const start = document.getElementById('start');
+      const stop = document.getElementById('stop');
+
+      function generateContent() {
+        if (!running) return;
+        for (let i = 0; i <= 0; i++) {
+          const div = document.createElement('div');
+          div.textContent = 'Test element ' + Math.random();
+          container.appendChild(div);
+        }
+        requestAnimationFrame(generateContent);
+      }
+
+      start.addEventListener('click', () => {
+        if (running) return;
+        running = true;
+        start.disabled = true;
+        stop.disabled = false;
+        generateContent();
+      });
+
+      stop.addEventListener('click', () => {
+        running = false;
+        start.disabled = false;
+        stop.disabled = true;
+      });
+
+    });
+  </script>
+</head>
+<body>
+  <h1>Press Start</h1>
+  <button id="start">Start</button>
+  <button id="stop">Stop</button>
+  <div id="container"></div>
+</body>
+</html>

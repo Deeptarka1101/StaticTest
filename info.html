@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Information</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        var account = {
+            email: "example@email.org",
+            password: "password123"
+        };
+
+        var isSignedIn = false;
+
+        function setValue(id, param) {
+            var value = new URLSearchParams(window.location.search).get(param);
+            var element = document.getElementById(id);
+            if (element) {
+                element.textContent = value || "";
+            }
+        }
+
+        function checkSignIn() {
+            var params = new URLSearchParams(window.location.search);
+            var email = params.get("email") || "";
+            var password = params.get("password") || "";
+
+            isSignedIn = email === account.email && password === account.password;
+            window.isSignedIn = isSignedIn;
+            var statusElement = document.getElementById("statusVal");
+            if (statusElement) {
+                statusElement.textContent = isSignedIn ? "Yes" : "No";
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", function() {
+            setValue("nameVal", "name");
+            setValue("phnoVal", "phno");
+            setValue("emailVal", "email");
+            setValue("passwordVal", "password");
+            setValue("randomVal", "random");
+            checkSignIn();
+            var proceedLink = document.getElementById("proceed");
+            if (proceedLink) {
+                proceedLink.href = isSignedIn ? "nextPage.html" : "success.html";
+                proceedLink.textContent = isSignedIn ? "Continue to next page" : "Return to login";
+            }
+            // Store the random number in localStorage so other pages can read it
+            var params = new URLSearchParams(window.location.search);
+            var random = params.get("random");
+            if (random !== null) {
+                try {
+                    localStorage.setItem('randomValue', random);
+                } catch (e) {
+                    console.warn('Could not access localStorage:', e);
+                }
+            }
+        });
+    </script>
+</head>
+<body>
+    <h1>Your Information: </h1>
+    <p>
+        Name: <span id="nameVal"></span><br>
+        Phone Number: <span id="phnoVal"></span><br>
+        Email: <span id="emailVal"></span><br>
+        Password: <span id="passwordVal"></span><br>
+        Random Number: <span id="randomVal"></span><br>
+        Signed In: <span id="statusVal"></span><br>
+    </p>
+    <a href="" id="proceed">Click here</a><br>
+    <a href="index.html">Return to Home</a>
+</body>
+</html>
